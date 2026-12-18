@@ -9,7 +9,6 @@ export const links = {
   issues: "https://github.com/remember-md/remember/issues",
   org: "https://github.com/remember-md",
   localMcp: "https://github.com/remember-md/mcp",
-  contact: "mailto:hello@remember.md",
   codezz: "https://github.com/codezz",
 };
 
