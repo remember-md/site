@@ -62,7 +62,7 @@ const jsonLd = {
         description: "1 member, 3 brains, 25 MB, 5,000 AI calls a month. No card needed.",
         price: "0",
         priceCurrency: "USD",
-        url: "https://app.remember.md/register",
+        url: "https://app.remember.md/login",
       },
       author,
     },

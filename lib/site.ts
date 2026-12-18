@@ -1,7 +1,8 @@
 // Every outside link and the plan facts live here, so the page, the footer and the structured data say the same thing.
 
 export const links = {
-  register: "https://app.remember.md/register",
+  // Sign-up opens with the free plan limits; until then this points to sign in (2026-12-18).
+  register: "https://app.remember.md/login",
   login: "https://app.remember.md/login",
   repo: "https://github.com/remember-md/remember",
   readme: "https://github.com/remember-md/remember#readme",
