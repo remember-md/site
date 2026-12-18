@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "REMEMBER.md Spec — Open Standard for AI Memory",
+  title: "REMEMBER.md Spec: Open Standard for AI Memory",
   description:
     "REMEMBER.md is an open, markdown-native standard for telling AI tools how to capture, organise, and evolve a portable knowledge base. One file. Parser in 20 lines. Engine-agnostic.",
   alternates: { canonical: "https://remember.md/spec" },
   openGraph: {
     title: "REMEMBER.md Spec",
     description:
-      "Open standard for AI memory configuration — markdown-native, engine-agnostic, parser in 20 lines.",
+      "Open standard for AI memory configuration: markdown-native, engine-agnostic, parser in 20 lines.",
     type: "article",
   },
 };
@@ -34,7 +34,7 @@ export default function SpecPage() {
           <em>how to work</em>.{" "}
           <code className="text-fuchsia-300">REMEMBER.md</code> tells your AI{" "}
           <em>how to remember</em>. Together they form the markdown duo for
-          portable, tool-agnostic AI configuration — one file for behaviour,
+          portable, tool-agnostic AI configuration: one file for behaviour,
           one for memory, both human-readable and version-controllable.
         </p>
 
@@ -44,8 +44,8 @@ export default function SpecPage() {
           <li>It lives at the root of your brain (or any project that needs overrides).</li>
           <li>It is plain markdown. <code>## Section Name</code> headings delimit blocks.</li>
           <li>Seven section names are reserved by the spec (see below). All optional.</li>
-          <li>An empty file means "use engine defaults". Zero config = it works.</li>
-          <li>Engines MUST ignore sections they don't understand (forwards-compatible).</li>
+          <li>An empty file means &ldquo;use engine defaults&rdquo;. Zero config = it works.</li>
+          <li>Engines MUST ignore sections they don&apos;t understand (forwards-compatible).</li>
           <li>Engines MUST NOT auto-modify the file. It belongs to the user.</li>
           <li>User rules override engine defaults; project-level overrides global.</li>
         </ol>
@@ -63,7 +63,7 @@ export default function SpecPage() {
               <tr><td className="px-4 py-2"><code>## Capture Rules</code></td><td className="px-4 py-2 text-zinc-400">Always-capture / never-capture filters and thresholds.</td></tr>
               <tr><td className="px-4 py-2"><code>## Routing</code></td><td className="px-4 py-2 text-zinc-400">Where each kind of content lands in the brain.</td></tr>
               <tr><td className="px-4 py-2"><code>## Processing</code></td><td className="px-4 py-2 text-zinc-400">How content is formatted, tagged, summarised.</td></tr>
-              <tr><td className="px-4 py-2"><code>## Custom Types</code></td><td className="px-4 py-2 text-zinc-400">User-defined entity types beyond the engine's defaults.</td></tr>
+              <tr><td className="px-4 py-2"><code>## Custom Types</code></td><td className="px-4 py-2 text-zinc-400">User-defined entity types beyond the engine&apos;s defaults.</td></tr>
               <tr><td className="px-4 py-2"><code>## Connections</code></td><td className="px-4 py-2 text-zinc-400">Auto-linking rules and relationship hints.</td></tr>
               <tr><td className="px-4 py-2"><code>## Language</code></td><td className="px-4 py-2 text-zinc-400">Multilingual capture and processing preferences.</td></tr>
               <tr><td className="px-4 py-2"><code>## Promotion Thresholds</code></td><td className="px-4 py-2 text-zinc-400">Confidence/sources thresholds for promoting beliefs to a pinned section.</td></tr>
@@ -75,15 +75,15 @@ export default function SpecPage() {
         <h2 className="text-xl font-semibold mt-8 mb-3">Override semantics</h2>
         <ul className="text-zinc-300 list-disc pl-6 space-y-2 leading-relaxed">
           <li>
-            <strong>Same-name section</strong> in your file — content is{" "}
+            <strong>Same-name section</strong> in your file: content is{" "}
             <em>appended</em> to the engine default.
           </li>
           <li>
-            <code>## Override: &lt;Name&gt;</code> — your content{" "}
+            <code>## Override: &lt;Name&gt;</code>: your content{" "}
             <em>fully replaces</em> the matching default.
           </li>
           <li>
-            <strong>Any other heading</strong> — passed through verbatim as a
+            <strong>Any other heading</strong>: passed through verbatim as a
             user-defined section. Engines ignore unknown sections gracefully.
           </li>
         </ul>
