@@ -1,131 +1,123 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Player } from "@remotion/player";
-import { HeroAnimation } from "../remotion/HeroAnimation";
-import { ArrowRight, Github, Code2, Shield, BookOpen, Heart } from "lucide-react";
+import { ArrowRight, Github, Plug, FileText, Undo2, Lock } from "lucide-react";
+import ButtonLink from "./ButtonLink";
+import { gradientText } from "./Section";
+import { links } from "../lib/site";
 
-const stats = [
-  { icon: Code2, label: "Open source" },
-  { icon: Shield, label: "100% local" },
-  { icon: BookOpen, label: "Obsidian native" },
-  { icon: Heart, label: "Free forever" },
+const badges = [
+  { icon: Plug, label: "Any MCP client" },
+  { icon: FileText, label: "Markdown you can export" },
+  { icon: Undo2, label: "Every change can be undone" },
+  { icon: Lock, label: "Free plan, no card" },
+];
+
+// An example of a brain's change list, as the dashboard shows it. Illustrative, not live data.
+const activity = [
+  { who: "Claude Code", action: "saved", target: "Projects/site/decisions.md", tone: "text-emerald-300" },
+  { who: "n8n", action: "added to", target: "Clients/acme.md", tone: "text-sky-300" },
+  { who: "Claude", action: "held a lookalike of", target: "People/sarah-chen.md", tone: "text-amber-300" },
+  { who: "VS Code", action: "updated", target: "Tasks/launch.md", tone: "text-emerald-300" },
 ];
 
 export default function Hero() {
   return (
     <section className="relative overflow-hidden gradient-mesh">
-      {/* Subtle grid */}
-      <div
-        className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-        }}
-      />
-
-      {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-24 sm:pt-28 pb-12 sm:pb-16">
-        {/* Text — centered */}
-        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-8 pt-28 sm:pt-36 pb-14 sm:pb-20">
+        <div className="text-center max-w-3xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.45 }}
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-violet-400/20 bg-violet-500/10 text-xs sm:text-sm text-violet-200 mb-6"
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 text-sm text-zinc-400 mb-6">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              Claude Code · OpenClaw · Cursor & more
-            </div>
+            <span className="w-1.5 h-1.5 rounded-full bg-violet-300" />
+            Hosted brains, plus a free open source plugin
           </motion.div>
 
           <motion.h1
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.08] mb-5"
-            initial={{ opacity: 0, y: 20 }}
+            className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-[1.05] mb-5"
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.08 }}
+            transition={{ duration: 0.45, delay: 0.06 }}
           >
-            <span className="text-white">One brain.</span>{" "}
-            <span className="bg-gradient-to-r from-purple-400 via-violet-400 to-blue-400 bg-clip-text text-transparent">
-              Every AI tool.
-            </span>
+            One brain.{" "}
+            <span className={gradientText}>Every AI tool.</span>
           </motion.h1>
 
           <motion.p
-            className="text-base sm:text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto mb-6 sm:mb-8 leading-relaxed"
-            initial={{ opacity: 0, y: 20 }}
+            className="text-base sm:text-xl text-zinc-300 max-w-2xl mx-auto mb-8 leading-relaxed"
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.16 }}
+            transition={{ duration: 0.45, delay: 0.12 }}
           >
-            A second brain for OpenClaw and Claude Code. Organize knowledge
-            from your AI sessions — past and future — into a structured,
-            Obsidian-compatible knowledge base.
+            Remember is a shared memory for your AI tools. Your agents read and write the same
+            brains over MCP, so Claude, VS Code and n8n all start from what you already know.
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            className="flex flex-col sm:flex-row gap-3 justify-center"
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.24 }}
+            transition={{ duration: 0.45, delay: 0.18 }}
           >
-            <a
-              href="https://github.com/remember-md/remember"
-              className="group inline-flex items-center justify-center gap-2 px-7 py-3 rounded-lg bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition-colors"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Github className="w-4 h-4" />
-              View on GitHub
+            <ButtonLink href={links.register}>
+              Create a free account
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-            </a>
+            </ButtonLink>
+            <ButtonLink href={links.repo} variant="secondary" external>
+              <Github className="w-4 h-4" />
+              Self-host it, open source
+            </ButtonLink>
           </motion.div>
         </div>
 
-        {/* Demo — Remotion terminal, hidden on very small screens */}
         <motion.div
-          className="relative max-w-4xl mx-auto hidden sm:block"
-          initial={{ opacity: 0, y: 40 }}
+          className="relative max-w-3xl mx-auto mt-12 sm:mt-16"
+          initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.35 }}
+          transition={{ duration: 0.6, delay: 0.28 }}
         >
-          {/* Glow behind the terminal */}
-          <div className="absolute -inset-4 bg-gradient-to-b from-purple-500/10 via-violet-500/5 to-transparent rounded-2xl blur-2xl pointer-events-none" />
-
-          <div className="relative rounded-xl overflow-hidden border border-white/10 shadow-2xl shadow-purple-900/20">
-            <Player
-              component={HeroAnimation}
-              durationInFrames={300}
-              compositionWidth={640}
-              compositionHeight={400}
-              fps={30}
-              autoPlay
-              loop
-              style={{ width: "100%", height: "auto", aspectRatio: "640/400" }}
-            />
+          <div className="absolute -inset-6 bg-gradient-to-b from-violet-600/15 via-indigo-600/5 to-transparent rounded-3xl blur-2xl pointer-events-none" />
+          <div className="relative code-editor overflow-hidden shadow-2xl shadow-violet-950/40">
+            <div className="flex items-center gap-2 px-4 py-3 border-b border-white/5">
+              <span className="w-3 h-3 rounded-full bg-[#ff5f57]" />
+              <span className="w-3 h-3 rounded-full bg-[#febc2e]" />
+              <span className="w-3 h-3 rounded-full bg-[#28c840]" />
+              <span className="ml-2 text-xs text-zinc-500 font-mono">connect Claude Code</span>
+            </div>
+            <pre className="px-4 py-4 text-xs sm:text-sm font-mono text-zinc-300 overflow-x-auto">
+              <code>
+                <span className="text-emerald-300">$</span>{" claude mcp add --transport http remember-gabi \\\n    https://app.remember.md/mcp"}
+              </code>
+            </pre>
+            <div className="border-t border-white/5 px-4 py-4">
+              <p className="text-[11px] uppercase tracking-[0.16em] text-zinc-500 mb-3">Your agents at work (example)</p>
+              <ul className="space-y-2.5 text-xs sm:text-sm">
+                {activity.map((row) => (
+                  <li key={row.target} className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                    <span className="font-medium text-zinc-100">{row.who}</span>
+                    <span className={row.tone}>{row.action}</span>
+                    <span className="font-mono text-zinc-400 break-all">{row.target}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </motion.div>
       </div>
 
-      {/* Stats bar */}
-      <motion.div
-        className="relative z-10 w-full border-t border-white/5 bg-white/[0.02] backdrop-blur-sm"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.55 }}
-      >
-        <div className="max-w-7xl mx-auto py-4 px-6 sm:px-8 lg:px-12 grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-between gap-y-3 gap-x-4">
-          {stats.map((stat, i) => (
-            <motion.div
-              key={stat.label}
-              className="flex items-center gap-2 text-sm"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.3, delay: 0.65 + i * 0.08 }}
-            >
-              <stat.icon className="w-4 h-4 text-purple-400/80 flex-shrink-0" />
-              <span className="text-zinc-400 font-medium">{stat.label}</span>
-            </motion.div>
+      <div className="relative z-10 w-full border-t border-white/5 bg-white/[0.02]">
+        <div className="max-w-6xl mx-auto py-4 px-4 sm:px-8 grid grid-cols-2 md:grid-cols-4 gap-3">
+          {badges.map((b) => (
+            <div key={b.label} className="flex items-center gap-2 text-xs sm:text-sm text-zinc-300">
+              <b.icon className="w-4 h-4 text-violet-300 flex-shrink-0" />
+              {b.label}
+            </div>
           ))}
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

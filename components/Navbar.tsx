@@ -3,11 +3,16 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Github } from "lucide-react";
+import Link from "next/link";
+import Logo from "./Logo";
+import { links } from "../lib/site";
 
-const links = [
-  { label: "How It Works", href: "#how-it-works" },
-  { label: "Features", href: "#features" },
-  { label: "Install", href: "#install" },
+const navLinks = [
+  { label: "How it works", href: "/#how-it-works" },
+  { label: "Features", href: "/#features" },
+  { label: "Pricing", href: "/#pricing" },
+  { label: "Open source", href: "/#open-source" },
+  { label: "FAQ", href: "/#faq" },
 ];
 
 export default function Navbar() {
@@ -20,47 +25,53 @@ export default function Navbar() {
       animate={{ y: 0 }}
       transition={{ duration: 0.5 }}
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
-        <a href="#" className="font-bold text-lg flex items-center gap-2">
-          <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center text-xs font-bold">
-            R
-          </span>
-          Remember
-        </a>
+      <div className="max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
+        <Link href="/" aria-label="Remember home">
+          <Logo />
+        </Link>
 
-        <div className="hidden md:flex items-center gap-8 text-sm text-zinc-400">
-          {links.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className="hover:text-white transition-colors"
-            >
+        <div className="hidden md:flex items-center gap-7 text-sm text-zinc-400">
+          {navLinks.map((link) => (
+            <Link key={link.label} href={link.href} className="hover:text-white transition-colors">
               {link.label}
-            </a>
+            </Link>
           ))}
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <a
-            href="https://github.com/remember-md/remember"
-            className="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-white/10 text-sm text-zinc-400 hover:text-white hover:bg-white/5 transition-all"
+            href={links.repo}
+            className="hidden lg:inline-flex items-center gap-2 px-2 py-1.5 text-sm text-zinc-400 hover:text-white transition-colors"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Remember on GitHub"
           >
             <Github className="w-4 h-4" />
-            Star on GitHub
+          </a>
+          <a
+            href={links.login}
+            className="hidden sm:inline-flex px-3 py-1.5 text-sm text-zinc-300 hover:text-white transition-colors"
+          >
+            Sign in
+          </a>
+          <a
+            href={links.register}
+            className="inline-flex items-center px-3.5 py-1.5 rounded-lg bg-gradient-to-br from-[#7c3aed] to-[#4338ca] text-sm font-medium text-white hover:brightness-110 transition"
+          >
+            Start free
           </a>
 
           <button
             className="md:hidden p-2 text-zinc-400 hover:text-white"
             onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile menu */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -69,26 +80,28 @@ export default function Navbar() {
             exit={{ opacity: 0, height: 0 }}
             className="md:hidden border-t border-white/5 bg-[#09090b]/95 backdrop-blur-xl overflow-hidden"
           >
-            <div className="px-6 py-4 space-y-3">
-              {links.map((link) => (
-                <a
+            <div className="px-4 py-3 space-y-1">
+              {navLinks.map((link) => (
+                <Link
                   key={link.label}
                   href={link.href}
-                  className="block text-zinc-400 hover:text-white transition-colors py-2"
+                  className="block text-zinc-300 hover:text-white transition-colors py-2"
                   onClick={() => setMobileOpen(false)}
                 >
                   {link.label}
-                </a>
+                </Link>
               ))}
+              <a href={links.login} className="block text-zinc-300 hover:text-white transition-colors py-2">
+                Sign in
+              </a>
               <a
-                href="https://github.com/remember-md/remember"
-                className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors py-2"
+                href={links.repo}
+                className="flex items-center gap-2 text-zinc-300 hover:text-white transition-colors py-2"
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => setMobileOpen(false)}
               >
                 <Github className="w-4 h-4" />
-                Star on GitHub
+                GitHub
               </a>
             </div>
           </motion.div>

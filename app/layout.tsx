@@ -12,53 +12,75 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const title = "Remember: one brain for every AI tool";
+const description =
+  "Remember is a shared memory for your AI tools. Remember Pro hosts brains your agents read and write over MCP, from Claude Code, the Claude apps, VS Code, n8n or any MCP client, with teams, history and undo. Free plan, no card. Or run the free, open source plugin locally.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://remember.md"),
-  title: "Remember.md — Second Brain Plugin for OpenClaw & Claude Code",
-  description: "Remember.md is a second brain plugin for OpenClaw and Claude Code. It organizes decisions, people, projects, and insights from your AI coding sessions into a structured, Obsidian-compatible knowledge base. Portable across AI tools. Free and open source.",
-  keywords: ["OpenClaw plugin", "OpenClaw second brain", "OpenClaw knowledge base", "best OpenClaw plugins", "Claude Code plugin", "Claude Code second brain", "AI second brain", "AI knowledge base", "second brain for developers", "Obsidian knowledge base", "portable AI brain", "local-first", "PARA method", "Zettelkasten", "markdown knowledge base", "AI coding assistant"],
+  title,
+  description,
+  keywords: ["AI memory", "shared memory for AI agents", "MCP memory server", "MCP brain", "Claude Code memory", "Claude connector", "team knowledge base for AI", "AI second brain", "Claude Code plugin", "OpenClaw plugin", "Obsidian knowledge base", "markdown knowledge base"],
   robots: "index, follow",
   category: "developer tools",
   alternates: {
     canonical: "https://remember.md",
   },
   openGraph: {
-    title: "Remember.md — Second Brain for OpenClaw & Claude Code",
-    description: "Second brain plugin for OpenClaw and Claude Code. Organize knowledge from past and future AI sessions into a portable, Obsidian-compatible knowledge base. Free and open source.",
+    title,
+    description,
     type: "website",
-    images: [{ url: "/og-image.jpg", width: 1280, height: 720, alt: "Remember.md — Second Brain Plugin for OpenClaw and Claude Code" }],
+    images: [{ url: "/og-image.jpg", width: 1280, height: 720, alt: "Remember: one brain for every AI tool" }],
   },
   twitter: {
     card: "summary_large_image",
     site: "@gabifratica",
     creator: "@gabifratica",
-    title: "Remember.md — Second Brain for OpenClaw & Claude Code",
-    description: "Second brain plugin for OpenClaw and Claude Code. Organize knowledge from AI sessions into a portable Obsidian vault. Free. Open source.",
+    title,
+    description,
     images: ["/og-image.jpg"],
   },
 };
 
+const author = { "@type": "Person", name: "Gabriel Fratica", url: "https://twitter.com/gabifratica" };
+
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: "Remember.md",
-  alternateName: "Remember",
-  description: "Remember.md is a second brain plugin for OpenClaw and Claude Code that organizes decisions, people, projects, and insights from AI coding sessions into a structured, Obsidian-compatible knowledge base. It supports processing historical sessions retroactively and connects knowledge using PARA methodology with wikilinks.",
-  url: "https://remember.md",
-  applicationCategory: "DeveloperApplication",
-  applicationSubCategory: "AI Coding Plugin",
-  operatingSystem: "macOS, Linux, Windows",
-  softwareRequirements: "OpenClaw or Claude Code",
-  releaseNotes: "Full OpenClaw and Claude Code support. Second brain with retroactive session processing.",
-  offers: {
-    "@type": "Offer",
-    price: "0",
-    priceCurrency: "USD",
-  },
-  author: { "@type": "Person", name: "Gabriel Fratica", url: "https://twitter.com/gabifratica" },
-  license: "https://opensource.org/licenses/MIT",
-  isAccessibleForFree: true,
-  keywords: "OpenClaw plugin, Claude Code plugin, AI second brain, knowledge base, Obsidian, developer tools",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      name: "Remember Pro",
+      alternateName: "Remember",
+      description:
+        "Hosted shared memory for AI tools. Brains of Markdown notes that any MCP client reads and writes, with teams, roles per brain, a full change history with undo, and export at any time.",
+      url: "https://remember.md",
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "Web",
+      offers: {
+        "@type": "Offer",
+        name: "Free plan",
+        description: "1 member, 3 brains, 25 MB, 5,000 AI calls a month. No card needed.",
+        price: "0",
+        priceCurrency: "USD",
+        url: "https://app.remember.md/login",
+      },
+      author,
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: "Remember plugin",
+      description:
+        "Free, open source plugin for Claude Code and OpenClaw that keeps a second brain of Markdown notes on your own machine, Obsidian compatible.",
+      url: "https://github.com/remember-md/remember",
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "macOS, Linux, Windows",
+      softwareRequirements: "Claude Code or OpenClaw",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      license: "https://opensource.org/licenses/MIT",
+      isAccessibleForFree: true,
+      author,
+    },
+  ],
 };
 
 export default function RootLayout({

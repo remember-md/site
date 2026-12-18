@@ -28,18 +28,18 @@ const competitors: Record<string, CompetitorData> = {
     name: "Mem.ai",
     slug: "mem-ai",
     tagline: "AI note-taking without the $12/mo price tag or cloud lock-in",
-    metaTitle: "Remember vs Mem.ai — Free Open Source Mem.ai Alternative for Developers",
+    metaTitle: "Remember vs Mem.ai: Free Open Source Mem.ai Alternative for Developers",
     metaDescription:
       "Compare Remember and Mem.ai. Remember is a free, open-source, local-first alternative to Mem.ai with offline support, Obsidian compatibility, and no subscription. The best Mem.ai alternative for developers.",
     price: "$12/mo",
     summary:
-      "Mem.ai is a cloud-based AI note-taking tool at $12/month. It stores your data on their servers in a proprietary format with no offline access. Remember gives you the same AI-powered capture — free, local, and in plain Markdown you actually own.",
+      "Mem.ai is a cloud-based AI note-taking tool at $12/month. It stores your data on their servers in a proprietary format with no offline access. Remember gives you the same AI-powered capture, free, local, and in plain Markdown you actually own.",
     weaknesses: [
       "$12/month subscription required",
-      "Cloud-only — no offline access",
+      "Cloud-only, no offline access",
       "You don't own your data (proprietary format)",
       "No Obsidian or Markdown compatibility",
-      "AI capture is non-deterministic — you can't inspect the logic",
+      "AI capture is non-deterministic: you can't inspect the logic",
       "No bulk processing of past sessions",
     ],
     features: [
@@ -61,15 +61,15 @@ const competitors: Record<string, CompetitorData> = {
     name: "Obsidian",
     slug: "obsidian",
     tagline: "Obsidian's power + AI automation you don't have to build yourself",
-    metaTitle: "Remember vs Obsidian — AI-Powered Auto-Organization for Your Vault",
+    metaTitle: "Remember vs Obsidian: AI-Powered Auto-Organization for Your Vault",
     metaDescription:
       "Compare Remember and Obsidian. Remember adds AI-powered auto-organization, session processing, and adaptive personas to Obsidian-compatible Markdown. The best Obsidian AI plugin alternative.",
     price: "Free (sync $4-10/mo)",
     summary:
-      "Obsidian is a powerful Markdown editor, but it's just that — an editor. You design the system, install the plugins, and maintain the structure yourself. Remember is Obsidian-compatible but does the organizing for you with AI, PARA + Zettelkasten, and automatic session extraction.",
+      "Obsidian is a powerful Markdown editor, but it's just that: an editor. You design the system, install the plugins, and maintain the structure yourself. Remember is Obsidian-compatible but does the organizing for you with AI, PARA + Zettelkasten, and automatic session extraction.",
     weaknesses: [
       "No built-in AI (community plugins are fragile)",
-      "No auto-organization — you build everything from scratch",
+      "No auto-organization: you build everything from scratch",
       "Steep learning curve to set up a productive system",
       "No session processing from Claude Code",
       "Sync costs $4-10/month",
@@ -94,19 +94,19 @@ const competitors: Record<string, CompetitorData> = {
     name: "Notion AI",
     slug: "notion-ai",
     tagline: "A developer-first alternative to Notion AI that works offline",
-    metaTitle: "Remember vs Notion AI — Free Local-First Notion AI Alternative",
+    metaTitle: "Remember vs Notion AI: Free Local-First Notion AI Alternative",
     metaDescription:
       "Compare Remember and Notion AI. Remember is a free, offline-capable, developer-first alternative to Notion AI. Plain Markdown, CLI integration, no subscription. The best Notion AI alternative for developers.",
     price: "$10-18/mo",
     summary:
-      "Notion AI bolts AI onto a bloated workspace tool. It's cloud-dependent, slow, and exports lossy Markdown from proprietary blocks. Remember is built for developers who want fast, local, AI-powered note capture in plain Markdown — no browser tabs required.",
+      "Notion AI bolts AI onto a bloated workspace tool. It's cloud-dependent, slow, and exports lossy Markdown from proprietary blocks. Remember is built for developers who want fast, local, AI-powered note capture in plain Markdown, no browser tabs required.",
     weaknesses: [
       "$10-18/month subscription",
-      "Cloud-dependent — no offline",
+      "Cloud-dependent, no offline",
       "Slow and bloated for simple note-taking",
       "Proprietary block format (lossy Markdown export)",
       "No graph view or knowledge connections",
-      "No CLI integration — browser only",
+      "No CLI integration, browser only",
       "Overkill for personal knowledge management",
     ],
     features: [
@@ -128,17 +128,17 @@ const competitors: Record<string, CompetitorData> = {
     name: "Reflect",
     slug: "reflect",
     tagline: "Everything Reflect does, but free, open source, and cross-platform",
-    metaTitle: "Remember vs Reflect — Free Open Source Reflect Alternative",
+    metaTitle: "Remember vs Reflect: Free Open Source Reflect Alternative",
     metaDescription:
       "Compare Remember and Reflect. Remember is a free, open-source, cross-platform alternative to Reflect with bulk session processing, Obsidian support, and no subscription. The best Reflect alternative.",
     price: "$10/mo (annual only)",
     summary:
-      "Reflect is a sleek note-taking app — but it costs $10/month (annual only), is effectively Apple-only, closed source, and uses a proprietary format. Remember gives you AI-powered knowledge management for free, on any platform, in Markdown you own.",
+      "Reflect is a sleek note-taking app, but it costs $10/month (annual only), is effectively Apple-only, closed source, and uses a proprietary format. Remember gives you AI-powered knowledge management for free, on any platform, in Markdown you own.",
     weaknesses: [
       "$10/month (annual billing only, no free tier)",
       "Effectively Apple-only (limited cross-platform)",
-      "Closed source — no transparency",
-      "Proprietary format — no Obsidian support",
+      "Closed source, no transparency",
+      "Proprietary format, no Obsidian support",
       "No bulk processing of past sessions",
       "No CLI or developer workflow",
     ],
@@ -216,7 +216,7 @@ export default async function VsPage({ params }: Props) {
             Back to Remember
           </Link>
           <a
-            href="https://github.com/nicobailon/remember"
+            href="https://github.com/remember-md/remember"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-white"
@@ -377,7 +377,7 @@ export default async function VsPage({ params }: Props) {
             Remember is free, open source, and takes minutes to set up.
           </p>
           <a
-            href="https://github.com/nicobailon/remember"
+            href="https://github.com/remember-md/remember"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-purple-500 via-violet-500 to-blue-500 px-8 py-3 font-medium text-white transition-opacity hover:opacity-90"
@@ -396,7 +396,7 @@ export default async function VsPage({ params }: Props) {
         </Link>
         <span className="mx-3">·</span>
         <a
-          href="https://github.com/nicobailon/remember"
+          href="https://github.com/remember-md/remember"
           target="_blank"
           rel="noopener noreferrer"
           className="transition-colors hover:text-zinc-300"

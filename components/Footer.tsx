@@ -1,47 +1,44 @@
-"use client";
+import Logo from "./Logo";
+import { links } from "../lib/site";
 
-import { Github, FileText, History } from "lucide-react";
-
-const links = [
-  { label: "GitHub", href: "https://github.com/remember-md", icon: Github },
-  { label: "Docs", href: "https://github.com/remember-md/remember#readme", icon: FileText },
-  { label: "Changelog", href: "https://github.com/remember-md/remember/releases", icon: History },
+const footerLinks = [
+  { label: "Sign in", href: links.login },
+  { label: "Pricing", href: "/#pricing" },
+  { label: "GitHub", href: links.org, external: true },
+  { label: "Changelog", href: links.changelog, external: true },
+  { label: "Spec", href: "/spec" },
+  { label: "Contact", href: links.contact },
 ];
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/5 py-10 px-6 sm:px-8 lg:px-12">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <footer className="border-t border-white/5 py-10 px-4 sm:px-8">
+      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="flex items-center gap-3">
-          <span className="w-6 h-6 rounded-md bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center text-[10px] font-bold">
-            R
-          </span>
-          <span className="font-bold text-lg">Remember</span>
-          <span className="text-xs px-2 py-0.5 rounded-full border border-white/10 text-zinc-500">
-            MIT License
+          <Logo size="sm" />
+          <span className="text-xs px-2 py-0.5 rounded-full border border-white/10 text-zinc-400">
+            Plugin MIT licensed
           </span>
         </div>
 
-        <div className="flex items-center gap-6">
-          {links.map((link) => (
+        <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm" aria-label="Footer">
+          {footerLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
-              className="text-zinc-500 hover:text-white transition-colors flex items-center gap-2 text-sm"
-              target="_blank"
-              rel="noopener noreferrer"
+              className="text-zinc-400 hover:text-white transition-colors"
+              {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             >
-              <link.icon className="w-4 h-4" />
-              <span className="hidden sm:inline">{link.label}</span>
+              {link.label}
             </a>
           ))}
-        </div>
+        </nav>
 
-        <p className="text-zinc-600 text-xs">
+        <p className="text-zinc-500 text-xs">
           Made by{" "}
           <a
-            href="https://github.com/codezz"
-            className="text-zinc-500 hover:text-zinc-400 transition-colors"
+            href={links.codezz}
+            className="text-zinc-400 hover:text-zinc-200 transition-colors"
             target="_blank"
             rel="noopener noreferrer"
           >
