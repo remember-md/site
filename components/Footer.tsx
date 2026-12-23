@@ -7,6 +7,9 @@ const footerLinks = [
   { label: "GitHub", href: links.org, external: true },
   { label: "Changelog", href: links.changelog, external: true },
   { label: "Spec", href: "/spec" },
+  { label: "Support", href: "/support" },
+  { label: "Privacy", href: "/privacy" },
+  { label: "Terms", href: "/terms" },
 ];
 
 export default function Footer() {
