@@ -4,8 +4,9 @@
 export const LEGAL_UPDATED = "2026-12-23";
 
 export const operator = {
-  name: "Gabriel Fratica",
-  site: { label: "codez.ro", href: "https://codez.ro" },
-  country: "Romania",
+  name: "SQ DIGITAL MEDIA SRL",
+  office: "Bucharest, Sector 2, 012701, Romania",
+  tradeRegister: "J2012011208405",
+  taxId: "30726669",
   email: "hello@remember.md",
 };

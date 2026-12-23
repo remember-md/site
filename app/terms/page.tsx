@@ -13,7 +13,7 @@ export default function TermsPage() {
     <LegalPage title="Terms of Service">
       <H2>1. Who we are and what this covers</H2>
       <p>
-        Remember is built and run by {operator.name} under {operator.site.label} (&ldquo;we&rdquo;, &ldquo;us&rdquo;).
+        Remember is run by {operator.name}, a Romanian company (&ldquo;we&rdquo;, &ldquo;us&rdquo;).
         These terms apply when you use Remember Pro, the hosted service at app.remember.md, directly or through an AI
         tool. By creating an account you agree to them.
       </p>
