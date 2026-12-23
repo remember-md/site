@@ -25,7 +25,7 @@ export default function PrivacyPage() {
 
       <H2 id="who-we-are">Who we are</H2>
       <p>
-        Remember is built and run by {operator.name} under {operator.site.label} (&ldquo;we&rdquo;, &ldquo;us&rdquo;),
+        Remember is run by {operator.name}, a Romanian company (&ldquo;we&rdquo;, &ldquo;us&rdquo;),
         the controller of the personal data described here.
       </p>
       <OperatorDetails />
@@ -110,7 +110,7 @@ export default function PrivacyPage() {
         <li>authorities, when the law requires it.</li>
       </List>
       <p>
-        A list of our providers is available on request. If Remember is ever moved to a company or sold, your data moves
+        A list of our providers is available on request. If Remember is ever sold or moved to another company, your data moves
         with it under this policy, and we tell you by email first.
       </p>
       <p>

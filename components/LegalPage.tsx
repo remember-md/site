@@ -65,8 +65,10 @@ export function ContactEmail() {
 export function OperatorDetails() {
   return (
     <List>
-      <li>Operator: {operator.name}, an individual based in {operator.country}</li>
-      <li>Website: <A href={operator.site.href}>{operator.site.label}</A></li>
+      <li>Company: {operator.name}</li>
+      <li>Registered office: {operator.office}</li>
+      <li>Trade Register number: {operator.tradeRegister}</li>
+      <li>Tax ID (CUI): {operator.taxId}</li>
       <li>Email: <ContactEmail /></li>
     </List>
   );
