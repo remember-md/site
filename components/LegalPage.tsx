@@ -57,12 +57,8 @@ export function A({ href, children }: { href: string; children: ReactNode }) {
   return href.startsWith("/") ? <Link href={href} className={className}>{children}</Link> : <a href={href} className={className}>{children}</a>;
 }
 
-function Blank({ what }: { what: string }) {
-  return <mark className="bg-amber-300 text-black px-1 rounded">[to fill in: {what}]</mark>;
-}
-
 export function ContactEmail() {
-  return operator.email ? <A href={`mailto:${operator.email}`}>{operator.email}</A> : <Blank what="contact email" />;
+  return <A href={`mailto:${operator.email}`}>{operator.email}</A>;
 }
 
 /** Who runs Remember, as the privacy policy and the terms must say. */
@@ -71,7 +67,6 @@ export function OperatorDetails() {
     <List>
       <li>Operator: {operator.name}, an individual based in {operator.country}</li>
       <li>Website: <A href={operator.site.href}>{operator.site.label}</A></li>
-      <li>Postal address: {operator.address || <Blank what="postal address" />}</li>
       <li>Email: <ContactEmail /></li>
     </List>
   );
