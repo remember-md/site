@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { LEGAL_UPDATED } from "../lib/legal";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://remember.md";
@@ -40,5 +41,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.9,
     },
+    ...["support", "privacy", "terms"].map((page) => ({
+      url: `${baseUrl}/${page}`,
+      lastModified: new Date(LEGAL_UPDATED),
+      changeFrequency: "yearly" as const,
+      priority: 0.3,
+    })),
   ];
 }
